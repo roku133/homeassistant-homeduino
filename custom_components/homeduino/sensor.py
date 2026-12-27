@@ -93,7 +93,7 @@ async def async_setup_entry(
                 )
 
                 entity_description = SensorEntityDescription(
-                    key=(config_entry.entry_id, digital_io),
+                    key=(config_entry.entry_id, digital_io, dht_type),
                     translation_key=f"{value}_humidity",
                     translation_placeholders={"digital_io": digital_io},
                     device_class=SensorDeviceClass.HUMIDITY,
@@ -303,7 +303,7 @@ class HomeduinoTransceiverDHTTemperatureSensor(HomeduinoTransceiverSensor):
 
         self._config_entry_id = entity_description.key[0]
         self._digital_io = entity_description.key[1]
-        self._dht_type = entity_description.key[1]
+        self._dht_type = entity_description.key[2]
         self._attr_unique_id = f"{self._config_entry_id}-{CONF_IO_DIGITAL_INPUT}-{self._digital_io}-dhttemperature"
 
     async def async_added_to_hass(self) -> None:
@@ -337,7 +337,7 @@ class HomeduinoTransceiverDHTHumiditySensor(HomeduinoTransceiverSensor):
 
         self._config_entry_id = entity_description.key[0]
         self._digital_io = entity_description.key[1]
-        self._dht_type = entity_description.key[1]
+        self._dht_type = entity_description.key[2]
         self._attr_unique_id = f"{self._config_entry_id}-{CONF_IO_DIGITAL_INPUT}-{self._digital_io}-dhthumidity"
 
     async def async_added_to_hass(self) -> None:

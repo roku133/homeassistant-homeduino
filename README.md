@@ -84,10 +84,13 @@ The Arduino Nano supports 12 digital IO and 8 analog inputs which can be used by
 The digital IO can be configured as:
 - RF receiver on digital IO 2 or 3
 - RF sender on all digital IO
-- Digital input on digital IO 2 till 12
+- Digital input on digital IO 2 till 12 and 14
 - Digital output on all digital IO
 - PWM output on digital IO 3, 5, 6, 9, 10 and 11 
-- DHT11/DHT22 sensor on difital IO 2 till 12
+- DHT11/DHT22 sensor on digital IO 2 till 12 and 14
+
+Digital IO 14 is the Nano's A0 pin. Do not enable analog input 0 at the same
+time as digital IO 14.
 
 The analog input reads a value between 0V and 5V and reports the measured value as a value between 0 and 1023. You can use a template sensor to use this value according to your needs.
 

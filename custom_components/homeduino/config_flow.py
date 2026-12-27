@@ -210,7 +210,7 @@ class HomeduinoConfigFlow(ConfigFlow, domain=DOMAIN):
                     CONF_IO_DIGITAL_ + "14", default=CONF_IO_NONE
                 ): SelectSelector(
                     SelectSelectorConfig(
-                        options=[CONF_IO_NONE] + _DIGITAL_IO_DEVICES,
+                        options=[CONF_IO_NONE] + _DIGITAL_IO + _DIGITAL_IO_DEVICES,
                         mode=SelectSelectorMode.DROPDOWN,
                         translation_key="digital_io",
                     )
@@ -519,7 +519,7 @@ class HomeduinoOptionsFlowHandler(OptionsFlow):
                         CONF_IO_DIGITAL_ + "14", default=CONF_IO_NONE
                     ): SelectSelector(
                         SelectSelectorConfig(
-                            options=[CONF_IO_NONE] + _DIGITAL_IO_DEVICES,
+                            options=[CONF_IO_NONE] + _DIGITAL_IO + _DIGITAL_IO_DEVICES,
                             mode=SelectSelectorMode.DROPDOWN,
                             translation_key="digital_io",
                         )
